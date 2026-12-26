@@ -1,0 +1,5337 @@
+# CTF Hub curated resource catalog
+# candidate = not yet fully reviewed; only verified resources should appear in the default catalog.
+schema_version: 1.0.0
+catalog_updated_at: '2026-12-25T00:00:00Z'
+
+resources:
+
+- id: burp-suite
+  name: Burp Suite
+  short_description: Intercepting proxy and web application security testing platform.
+  description: A web security testing platform used to inspect, modify and replay HTTP traffic, map application behavior and test web vulnerabilities.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.reconnaissance
+  - web.authentication
+  - web.session_management
+  - web.injection
+  - web.xss_client_side
+  - web.api_security
+  - web.logic_access_control
+  tags: []
+  official_url: https://portswigger.net/burp
+  documentation_url: https://portswigger.net/burp
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - burp
+    - burpsuite
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific instructions.
+
+- id: owasp-zap
+  name: OWASP ZAP
+  short_description: Open-source web application security scanner and proxy.
+  description: A web application security testing tool providing an intercepting proxy, passive analysis and configurable active scanning.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.reconnaissance
+  - web.injection
+  - web.xss_client_side
+  - web.api_security
+  tags: []
+  official_url: https://www.zaproxy.org/
+  documentation_url: https://www.zaproxy.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - zaproxy
+    - zap
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific instructions.
+
+- id: ffuf
+  name: ffuf
+  short_description: Fast web fuzzer written in Go.
+  description: A command-line web fuzzer commonly used for content discovery and parameter or virtual-host fuzzing
+    in authorized environments.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.content_discovery
+  - web.reconnaissance
+  - web.api_security
+  tags:
+  - payload_generation
+  official_url: https://github.com/ffuf/ffuf
+  documentation_url: https://github.com/ffuf/ffuf
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - ffuf
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: gobuster
+  name: Gobuster
+  short_description: Directory, DNS and virtual-host discovery tool.
+  description: A command-line tool for discovering web paths, DNS names and virtual hosts using configured wordlists.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.content_discovery
+  - web.reconnaissance
+  tags: []
+  official_url: https://github.com/OJ/gobuster
+  documentation_url: https://github.com/OJ/gobuster
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: beginner
+  related_resources: []
+  local_tool:
+    executable_names:
+    - gobuster
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific instructions.
+
+- id: feroxbuster
+  name: Feroxbuster
+  short_description: Recursive content discovery tool.
+  description: A fast content discovery tool that recursively enumerates web directories and files.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.content_discovery
+  - web.reconnaissance
+  tags: []
+  official_url: https://github.com/epi052/feroxbuster
+  documentation_url: https://github.com/epi052/feroxbuster
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: beginner
+  related_resources: []
+  local_tool:
+    executable_names:
+    - feroxbuster
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: sqlmap
+  name: sqlmap
+  short_description: Automated SQL injection testing tool.
+  description: A command-line tool for detecting and testing SQL injection flaws in authorized applications.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.injection
+  - web.api_security
+  tags: []
+  official_url: https://sqlmap.org/
+  documentation_url: https://sqlmap.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Can generate substantial traffic and modify target state; use only with explicit authorization.
+  - Automated findings require manual validation.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - sqlmap
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: postman
+  name: Postman
+  short_description: API development and testing client.
+  description: A desktop and web application for constructing, sending and inspecting HTTP API requests and organizing
+    API collections.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.api_security
+  - web.authentication
+  tags: []
+  official_url: https://www.postman.com/
+  documentation_url: https://www.postman.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: beginner
+  related_resources: []
+  local_tool:
+    executable_names:
+    - postman
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: xsstrike
+  name: XSStrike
+  short_description: Framework for detecting and testing XSS.
+  description: A command-line framework for analyzing potential cross-site scripting issues and testing payload
+    behavior.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.xss_client_side
+  - web.injection
+  tags: []
+  official_url: https://github.com/s0md3v/XSStrike
+  documentation_url: https://github.com/s0md3v/XSStrike
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - xsstrike
+    supported_platforms:
+    - linux
+    - windows
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: jwt-tool
+  name: jwt_tool
+  short_description: JWT inspection and security testing utility.
+  description: A utility for decoding, inspecting and testing JSON Web Tokens in authorized security assessments.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.authentication
+  - web.session_management
+  tags: []
+  official_url: https://github.com/ticarpi/jwt_tool
+  documentation_url: https://github.com/ticarpi/jwt_tool
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Use only against tokens and systems you are authorized to assess.
+  - JWT algorithm and attack support must be checked against the installed release.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - jwt_tool
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: commix
+  name: Commix
+  short_description: Automated command-injection testing tool.
+  description: A command-line tool designed to identify and test command-injection vulnerabilities in authorized
+    web applications.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.injection
+  - web.server_side_vulnerabilities
+  tags: []
+  official_url: https://github.com/commixproject/commix
+  documentation_url: https://github.com/commixproject/commix
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Potentially disruptive; requires explicit authorization and careful target selection.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - commix
+    supported_platforms:
+    - linux
+    - windows
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: jwt-pyjwt
+  name: PyJWT
+  short_description: Python library for encoding and decoding JSON Web Tokens.
+  description: A Python package for working with JWTs in application code and controlled security tests.
+  resource_type: local_tool
+  disciplines:
+  - web
+  categories:
+  - web.authentication
+  - web.session_management
+  tags: []
+  official_url: https://pyjwt.readthedocs.io/
+  documentation_url: https://pyjwt.readthedocs.io/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - A Python library rather than a standalone executable; integration requires Python code.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - python
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: payloads-all-the-things
+  name: PayloadsAllTheThings
+  short_description: Reference collection of security testing payloads and techniques.
+  description: A community-maintained reference repository containing payload examples and notes for web, network
+    and application security testing.
+  resource_type: web_resource
+  disciplines:
+  - web
+  - pwn
+  - ai_security
+  categories:
+  - web.injection
+  - web.xss_client_side
+  - web.file_upload
+  - web.server_side_vulnerabilities
+  - pwn.shellcode
+  - ai_security.prompt_injection
+  tags: []
+  official_url: https://github.com/swisskyrepo/PayloadsAllTheThings
+  documentation_url: https://github.com/swisskyrepo/PayloadsAllTheThings
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Reference material, not an automated scanner or a guarantee that a payload is safe or applicable.
+  difficulty: advanced
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: pwntools
+  name: Pwntools
+  short_description: Python framework for CTF and exploit development.
+  description: A Python library and command-line helper suite for interacting with binaries, assembling payloads
+    and automating exploit-development workflows.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  categories:
+  - pwn.binary_analysis
+  - pwn.stack_buffer_overflow
+  - pwn.heap_exploitation
+  - pwn.format_string
+  - pwn.rop_code_reuse
+  - pwn.shellcode
+  tags: []
+  official_url: https://docs.pwntools.com/
+  documentation_url: https://docs.pwntools.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Many features are Linux-oriented; platform support differs by component.
+  - Use only in authorized labs and challenge environments.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - python
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: gdb
+  name: GNU Debugger
+  short_description: Debugger for inspecting program execution and state.
+  description: A command-line debugger used to control execution, inspect registers and memory, set breakpoints
+    and analyze native programs.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  - reverse
+  categories:
+  - pwn.binary_analysis
+  - pwn.memory_corruption
+  - reverse.dynamic_analysis
+  - reverse.debugging
+  tags: []
+  official_url: https://www.gnu.org/software/gdb/documentation/
+  documentation_url: https://www.gnu.org/software/gdb/documentation/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - gdb
+    supported_platforms:
+    - linux
+    - macos
+    - windows
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - macos
+      - windows
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: gef
+  name: GEF
+  short_description: GDB enhancement framework for exploit development.
+  description: A GDB extension that adds context views and helper commands useful for binary exploitation and debugging.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  - reverse
+  categories:
+  - pwn.binary_analysis
+  - pwn.stack_buffer_overflow
+  - pwn.heap_exploitation
+  - reverse.debugging
+  tags: []
+  official_url: https://github.com/hugsy/gef
+  documentation_url: https://github.com/hugsy/gef
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Requires a compatible GDB installation; platform support is primarily Linux.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - gdb
+    supported_platforms:
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: pwndbg
+  name: pwndbg
+  short_description: GDB plugin for exploit development and reverse engineering.
+  description: A GDB extension providing enhanced context, heap inspection and debugging helpers for low-level security
+    research.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  - reverse
+  categories:
+  - pwn.binary_analysis
+  - pwn.heap_exploitation
+  - pwn.memory_corruption
+  - reverse.debugging
+  tags: []
+  official_url: https://pwndbg.re/
+  documentation_url: https://pwndbg.re/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Requires a compatible GDB environment; supported operating systems and installation methods vary.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - gdb
+    supported_platforms:
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: ropgadget
+  name: ROPgadget
+  short_description: Tool for searching ROP gadgets in binaries.
+  description: A command-line utility that analyzes executable files and searches for return-oriented programming
+    gadgets.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  categories:
+  - pwn.binary_analysis
+  - pwn.rop_code_reuse
+  - pwn.mitigations_bypass
+  tags: []
+  official_url: https://github.com/JonathanSalwan/ROPgadget
+  documentation_url: https://github.com/JonathanSalwan/ROPgadget
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - ROPgadget
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: checksec
+  name: checksec
+  short_description: Inspect binary security properties.
+  description: A utility for reporting common binary security properties and mitigations such as canaries, NX, PIE
+    and RELRO.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  categories:
+  - pwn.binary_analysis
+  - pwn.mitigations_bypass
+  tags: []
+  official_url: https://github.com/slimm609/checksec
+  documentation_url: https://github.com/slimm609/checksec
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - checksec
+    supported_platforms:
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: libcsearcher
+  name: LibcSearcher
+  short_description: Identify likely libc versions from leaked symbols.
+  description: A helper library used in some binary exploitation workflows to compare leaked symbol offsets against
+    known libc builds.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  categories:
+  - pwn.binary_analysis
+  - pwn.mitigations_bypass
+  tags: []
+  official_url: https://github.com/lieanu/LibcSearcher
+  documentation_url: https://github.com/lieanu/LibcSearcher
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Database coverage and maintenance may be limited; verify matches independently.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - python
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: strace
+  name: strace
+  short_description: Trace Linux system calls and signals.
+  description: A Linux diagnostic utility for observing system calls and signals made by a process.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  - reverse
+  - forensics
+  categories:
+  - pwn.binary_analysis
+  - reverse.dynamic_analysis
+  - forensics.log_analysis
+  tags: []
+  official_url: https://strace.io/
+  documentation_url: https://strace.io/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Primarily Linux-specific.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - strace
+    supported_platforms:
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: ltrace
+  name: ltrace
+  short_description: Trace dynamic library calls.
+  description: A Linux utility that displays calls made by a program to dynamic libraries.
+  resource_type: local_tool
+  disciplines:
+  - pwn
+  - reverse
+  categories:
+  - pwn.binary_analysis
+  - reverse.dynamic_analysis
+  tags: []
+  official_url: https://github.com/dkogan/ltrace
+  documentation_url: https://github.com/dkogan/ltrace
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Primarily Linux-specific; support for modern binaries and libraries varies.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - ltrace
+    supported_platforms:
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: ghidra
+  name: Ghidra
+  short_description: Software reverse engineering framework.
+  description: A reverse-engineering suite with disassembly, decompilation, scripting and program-analysis capabilities.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  categories:
+  - reverse.static_analysis
+  - reverse.disassembly_decompilation
+  - reverse.binary_patching
+  - reverse.malware_analysis
+  tags: []
+  official_url: https://ghidra-sre.org/
+  documentation_url: https://ghidra-sre.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - ghidraRun
+    - ghidra
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: ida
+  name: IDA
+  short_description: Interactive disassembler and debugger.
+  description: A commercial reverse-engineering platform for disassembly, code analysis and debugging across supported
+    architectures.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  categories:
+  - reverse.static_analysis
+  - reverse.disassembly_decompilation
+  - reverse.debugging
+  tags: []
+  official_url: https://hex-rays.com/ida-pro/
+  documentation_url: https://hex-rays.com/ida-pro/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Commercial licensing applies to some editions and features.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - ida
+    - ida64
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: radare2
+  name: radare2
+  short_description: Open-source reverse-engineering framework.
+  description: A command-line framework for disassembly, binary analysis, debugging and patching.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  - pwn
+  categories:
+  - reverse.static_analysis
+  - reverse.dynamic_analysis
+  - reverse.disassembly_decompilation
+  - reverse.binary_patching
+  - pwn.binary_analysis
+  tags: []
+  official_url: https://rada.re/n/
+  documentation_url: https://rada.re/n/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - r2
+    - radare2
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: jadx
+  name: JADX
+  short_description: Android DEX to Java decompiler.
+  description: A tool for decompiling Android DEX and APK content into a Java-like representation for inspection.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  categories:
+  - reverse.static_analysis
+  - reverse.disassembly_decompilation
+  - reverse.mobile_reverse
+  tags: []
+  official_url: https://github.com/skylot/jadx
+  documentation_url: https://github.com/skylot/jadx
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - jadx
+    - jadx-gui
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: x64dbg
+  name: x64dbg
+  short_description: Windows user-mode debugger.
+  description: An open-source debugger for analyzing and debugging 32-bit and 64-bit Windows executables.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  - pwn
+  categories:
+  - reverse.dynamic_analysis
+  - reverse.debugging
+  - pwn.binary_analysis
+  tags: []
+  official_url: https://x64dbg.com/
+  documentation_url: https://x64dbg.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Windows-only debugger.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - x64dbg
+    supported_platforms:
+    - windows
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: windbg
+  name: WinDbg
+  short_description: Windows debugger and diagnostic tool.
+  description: Microsoft's debugger for user-mode and kernel-mode debugging and crash-dump analysis.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  - forensics
+  categories:
+  - reverse.dynamic_analysis
+  - reverse.debugging
+  - forensics.memory_forensics
+  tags: []
+  official_url: https://learn.microsoft.com/windows-hardware/drivers/debugger/
+  documentation_url: https://learn.microsoft.com/windows-hardware/drivers/debugger/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Windows-specific; some workflows require elevated privileges or symbols.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - windbg
+    - windbgx
+    supported_platforms:
+    - windows
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: apktool
+  name: Apktool
+  short_description: Android APK resource and smali analysis tool.
+  description: A command-line tool for decoding Android application resources and working with APK contents and
+    smali code.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  categories:
+  - reverse.static_analysis
+  - reverse.mobile_reverse
+  - reverse.binary_patching
+  tags: []
+  official_url: https://apktool.org/
+  documentation_url: https://apktool.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - apktool
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: frida
+  name: Frida
+  short_description: Dynamic instrumentation toolkit.
+  description: A dynamic instrumentation toolkit for observing and modifying application behavior at runtime in
+    authorized testing.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  - web
+  categories:
+  - reverse.dynamic_analysis
+  - reverse.mobile_reverse
+  - reverse.debugging
+  tags: []
+  official_url: https://frida.re/
+  documentation_url: https://frida.re/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - frida
+    - frida-ps
+    - frida-trace
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: binwalk
+  name: Binwalk
+  short_description: Firmware analysis and embedded-file extraction utility.
+  description: A utility for identifying and extracting embedded files and data structures from firmware and binary
+    images.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  - forensics
+  - steganography
+  categories:
+  - reverse.firmware_embedded
+  - reverse.static_analysis
+  - forensics.file_analysis
+  - steganography.data_extraction
+  tags: []
+  official_url: https://github.com/ReFirmLabs/binwalk
+  documentation_url: https://github.com/ReFirmLabs/binwalk
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - binwalk
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: angr
+  name: angr
+  short_description: Python framework for binary analysis.
+  description: A Python framework supporting symbolic execution, program analysis and binary exploitation research.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  - pwn
+  categories:
+  - reverse.static_analysis
+  - reverse.dynamic_analysis
+  - pwn.binary_analysis
+  tags: []
+  official_url: https://angr.io/
+  documentation_url: https://angr.io/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Python library; resource consumption and analysis accuracy depend on target complexity.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - python
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: z3
+  name: Z3
+  short_description: SMT solver for constraint solving.
+  description: An automated theorem prover and SMT solver frequently used to solve symbolic constraints in reverse
+    engineering and cryptography challenges.
+  resource_type: local_tool
+  disciplines:
+  - reverse
+  - crypto
+  categories:
+  - reverse.static_analysis
+  - crypto.custom_cryptography
+  tags: []
+  official_url: https://github.com/Z3Prover/z3
+  documentation_url: https://github.com/Z3Prover/z3
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - z3
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: cyberchef
+  name: CyberChef
+  short_description: Browser-based data transformation and analysis workbench.
+  description: A web application for chaining operations such as encoding, decoding, parsing, hashing and data conversion.
+  resource_type: web_resource
+  disciplines:
+  - crypto
+  - forensics
+  - steganography
+  categories:
+  - crypto.encoding_representation
+  - crypto.hash_functions
+  - forensics.file_analysis
+  - steganography.data_extraction
+  tags:
+  - encoding_decoding
+  - data_conversion
+  - general_utilities
+  official_url: https://gchq.github.io/CyberChef/
+  documentation_url: https://gchq.github.io/CyberChef/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: cryptii
+  name: Cryptii
+  short_description: Web-based encoding and cipher conversion tool.
+  description: A browser-based tool for converting and inspecting text using common encodings and classical transformations.
+  resource_type: web_resource
+  disciplines:
+  - crypto
+  categories:
+  - crypto.classical_ciphers
+  - crypto.encoding_representation
+  tags:
+  - encoding_decoding
+  - data_conversion
+  official_url: https://cryptii.com/
+  documentation_url: https://cryptii.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: dcode
+  name: dCode
+  short_description: Collection of cipher and puzzle-solving tools.
+  description: An online collection of solvers and reference tools for classical ciphers, codes, hashes and puzzle
+    formats.
+  resource_type: web_resource
+  disciplines:
+  - crypto
+  categories:
+  - crypto.classical_ciphers
+  - crypto.encoding_representation
+  - crypto.hash_functions
+  tags:
+  - encoding_decoding
+  official_url: https://www.dcode.fr/
+  documentation_url: https://www.dcode.fr/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: quipqiup
+  name: quipqiup
+  short_description: Online substitution-cipher solver.
+  description: A web-based solver focused on cryptograms and substitution ciphers.
+  resource_type: web_resource
+  disciplines:
+  - crypto
+  categories:
+  - crypto.classical_ciphers
+  tags: []
+  official_url: https://quipqiup.com/
+  documentation_url: https://quipqiup.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Specialized for supported substitution-cipher formats; not a general cryptanalysis platform.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: xortool
+  name: XORtool
+  short_description: Utilities for analyzing XOR-encrypted data.
+  description: A command-line utility for examining files encrypted with repeating-key XOR and estimating likely
+    key properties.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  categories:
+  - crypto.xor_bitwise
+  - crypto.custom_cryptography
+  tags: []
+  official_url: https://github.com/hellman/xortool
+  documentation_url: https://github.com/hellman/xortool
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - xortool
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: cribdrag
+  name: cribdrag
+  short_description: Known-plaintext helper for repeating-key XOR analysis.
+  description: A helper utility used to test candidate plaintext fragments against ciphertext in repeating-key XOR
+    challenges.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  categories:
+  - crypto.xor_bitwise
+  - crypto.custom_cryptography
+  tags: []
+  official_url: https://github.com/SpiderLabs/cribdrag
+  documentation_url: https://github.com/SpiderLabs/cribdrag
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Repository and runtime compatibility should be checked before installation.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - cribdrag
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: rsatool
+  name: RsaCtfTool
+  short_description: RSA challenge analysis toolkit.
+  description: A collection of methods for analyzing weak RSA challenge parameters and recovering plaintext in controlled
+    CTF scenarios.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  categories:
+  - crypto.rsa_cryptanalysis
+  - crypto.implementation_flaws
+  tags: []
+  official_url: https://github.com/RsaCtfTool/RsaCtfTool
+  documentation_url: https://github.com/RsaCtfTool/RsaCtfTool
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Use only with challenge keys or systems you are authorized to analyze.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - RsaCtfTool
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: hashcat
+  name: Hashcat
+  short_description: Password recovery and hash-auditing utility.
+  description: A high-performance password recovery tool supporting many hash formats and CPU/GPU backends.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  - forensics
+  categories:
+  - crypto.password_hashing
+  - crypto.hash_functions
+  tags: []
+  official_url: https://hashcat.net/hashcat/
+  documentation_url: https://hashcat.net/hashcat/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Use only for authorized password audits and CTF material; hardware support varies.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - hashcat
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: john-the-ripper
+  name: John the Ripper
+  short_description: Password hash auditing tool.
+  description: A password security auditing tool supporting many password hash and encrypted-file formats.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  - forensics
+  categories:
+  - crypto.password_hashing
+  - crypto.hash_functions
+  - forensics.file_analysis
+  tags: []
+  official_url: https://www.openwall.com/john/
+  documentation_url: https://www.openwall.com/john/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Use only for authorized password audits and CTF material.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - john
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: sagemath
+  name: SageMath
+  short_description: Mathematics software system for computational number theory.
+  description: A mathematics environment used for algebra, number theory, elliptic curves and cryptographic challenge
+    calculations.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  categories:
+  - crypto.rsa_cryptanalysis
+  - crypto.elliptic_curve
+  - crypto.randomness_prng
+  - crypto.custom_cryptography
+  tags: []
+  official_url: https://www.sagemath.org/
+  documentation_url: https://www.sagemath.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - sage
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: gmpy2
+  name: gmpy2
+  short_description: Python interface to high-performance arithmetic libraries.
+  description: A Python extension providing fast multiple-precision arithmetic useful in number-theory and cryptography
+    scripts.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  categories:
+  - crypto.rsa_cryptanalysis
+  - crypto.elliptic_curve
+  - crypto.custom_cryptography
+  tags: []
+  official_url: https://gmpy2.readthedocs.io/
+  documentation_url: https://gmpy2.readthedocs.io/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Python library rather than a standalone command-line application.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - python
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: featherduster
+  name: FeatherDuster
+  short_description: Automated cryptanalysis framework.
+  description: A framework intended to assist analysis of weak or custom cryptographic constructions in challenge
+    settings.
+  resource_type: local_tool
+  disciplines:
+  - crypto
+  categories:
+  - crypto.custom_cryptography
+  - crypto.classical_ciphers
+  tags: []
+  official_url: https://github.com/nccgroup/featherduster
+  documentation_url: https://github.com/nccgroup/featherduster
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Project maintenance and Python compatibility must be verified before use.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - featherduster
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: foremost
+  name: Foremost
+  short_description: File carving utility.
+  description: A forensic file-carving tool that recovers files based on file headers, footers and internal structures.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  - steganography
+  categories:
+  - forensics.deleted_data_recovery
+  - forensics.file_analysis
+  - steganography.data_extraction
+  tags: []
+  official_url: https://foremost.sourceforge.net/
+  documentation_url: https://foremost.sourceforge.net/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - foremost
+    supported_platforms:
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: scalpel
+  name: Scalpel
+  short_description: Configurable file carving tool.
+  description: A file-carving utility used to recover file fragments from disk images and other data sources.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  categories:
+  - forensics.deleted_data_recovery
+  - forensics.disk_forensics
+  tags: []
+  official_url: https://github.com/sleuthkit/scalpel
+  documentation_url: https://github.com/sleuthkit/scalpel
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - scalpel
+    supported_platforms:
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: exiftool
+  name: ExifTool
+  short_description: Metadata reader and editor for many file formats.
+  description: A command-line application and library for reading, writing and editing metadata in images, documents
+    and other files.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  - steganography
+  - osint
+  - geoint
+  categories:
+  - forensics.metadata_analysis
+  - forensics.file_analysis
+  - steganography.file_metadata_hiding
+  - osint.image_reverse_search
+  - geoint.image_geolocation
+  tags:
+  - file_identification
+  - general_utilities
+  official_url: https://exiftool.org/
+  documentation_url: https://exiftool.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: beginner
+  related_resources: []
+  local_tool:
+    executable_names:
+    - exiftool
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: exiv2
+  name: Exiv2
+  short_description: Image metadata library and command-line utility.
+  description: A library and command-line tool for reading and modifying image metadata, including EXIF, IPTC and
+    XMP.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  - steganography
+  categories:
+  - forensics.metadata_analysis
+  - steganography.file_metadata_hiding
+  tags: []
+  official_url: https://exiv2.org/
+  documentation_url: https://exiv2.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - exiv2
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: volatility3
+  name: Volatility 3
+  short_description: Framework for memory forensics.
+  description: A Python-based framework for analyzing memory images and extracting operating-system and process
+    artifacts.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  categories:
+  - forensics.memory_forensics
+  - forensics.timeline_analysis
+  tags: []
+  official_url: https://volatility3.readthedocs.io/
+  documentation_url: https://volatility3.readthedocs.io/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - vol
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: autopsy
+  name: Autopsy
+  short_description: Digital forensics platform with a graphical interface.
+  description: A digital forensics platform for examining disk images, file systems, artifacts and case evidence.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  categories:
+  - forensics.disk_forensics
+  - forensics.file_analysis
+  - forensics.deleted_data_recovery
+  - forensics.timeline_analysis
+  tags: []
+  official_url: https://www.autopsy.com/
+  documentation_url: https://www.autopsy.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - autopsy
+    supported_platforms:
+    - windows
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: sleuth-kit
+  name: The Sleuth Kit
+  short_description: Command-line tools for disk and file-system forensics.
+  description: A collection of command-line forensic tools for examining disk images and file-system structures.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  categories:
+  - forensics.disk_forensics
+  - forensics.deleted_data_recovery
+  - forensics.timeline_analysis
+  tags: []
+  official_url: https://www.sleuthkit.org/
+  documentation_url: https://www.sleuthkit.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: advanced
+  related_resources: []
+  local_tool:
+    executable_names:
+    - fls
+    - mmls
+    - icat
+    - tsk_recover
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: wireshark
+  name: Wireshark
+  short_description: Network protocol analyzer.
+  description: A graphical and command-line packet analyzer for inspecting captured network traffic and protocol
+    behavior.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  - web
+  categories:
+  - forensics.network_forensics
+  - web.reconnaissance
+  - web.api_security
+  tags:
+  - network_analysis
+  official_url: https://www.wireshark.org/docs/
+  documentation_url: https://www.wireshark.org/docs/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - wireshark
+    - tshark
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: networkminer
+  name: NetworkMiner
+  short_description: Network forensic analysis tool.
+  description: A network forensic tool for extracting artifacts such as files, credentials and host information
+    from packet captures.
+  resource_type: local_tool
+  disciplines:
+  - forensics
+  categories:
+  - forensics.network_forensics
+  - forensics.file_analysis
+  tags: []
+  official_url: https://www.netresec.com/?page=NetworkMiner
+  documentation_url: https://www.netresec.com/?page=NetworkMiner
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Feature availability differs between editions; verify licensing and platform support.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - NetworkMiner
+    supported_platforms:
+    - windows
+    - linux
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: steghide
+  name: Steghide
+  short_description: Steganography tool for supported image and audio formats.
+  description: A command-line tool for embedding and extracting data in supported image and audio file formats.
+  resource_type: local_tool
+  disciplines:
+  - steganography
+  categories:
+  - steganography.image_steganography
+  - steganography.audio_steganography
+  - steganography.data_extraction
+  tags: []
+  official_url: https://steghide.sourceforge.net/
+  documentation_url: https://steghide.sourceforge.net/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - steghide
+    supported_platforms:
+    - linux
+    - windows
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: stegsolve
+  name: Stegsolve
+  short_description: Image-plane inspection utility distributed as a Java application.
+  description: A commonly used image-analysis utility for inspecting color planes and transformations during steganography
+    challenges.
+  resource_type: web_resource
+  disciplines:
+  - steganography
+  - forensics
+  categories:
+  - steganography.image_steganography
+  - steganography.lsb_analysis
+  - steganography.detection
+  tags: []
+  official_url: https://github.com/zardus/ctf-tools
+  documentation_url: https://github.com/zardus/ctf-tools
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - The commonly circulated builds may be unofficial or bundled; verify provenance before downloading.
+  difficulty: intermediate
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: zsteg
+  name: zsteg
+  short_description: PNG and BMP steganography detection utility.
+  description: A command-line tool for detecting and extracting certain forms of hidden data in PNG and BMP files.
+  resource_type: local_tool
+  disciplines:
+  - steganography
+  categories:
+  - steganography.image_steganography
+  - steganography.lsb_analysis
+  - steganography.detection
+  - steganography.data_extraction
+  tags: []
+  official_url: https://github.com/zed-0xff/zsteg
+  documentation_url: https://github.com/zed-0xff/zsteg
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - zsteg
+    supported_platforms:
+    - linux
+    - windows
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - linux
+      - windows
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: pngcheck
+  name: pngcheck
+  short_description: PNG integrity and chunk inspection utility.
+  description: A command-line tool for checking PNG file integrity and displaying chunk-level information.
+  resource_type: local_tool
+  disciplines:
+  - steganography
+  - forensics
+  categories:
+  - steganography.image_steganography
+  - steganography.detection
+  - forensics.file_analysis
+  tags:
+  - file_identification
+  official_url: http://www.libpng.org/pub/png/apps/pngcheck.html
+  documentation_url: http://www.libpng.org/pub/png/apps/pngcheck.html
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Supported features and command-line options depend on the installed version.
+  difficulty: beginner
+  related_resources: []
+  local_tool:
+    executable_names:
+    - pngcheck
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: deepsound
+  name: DeepSound
+  short_description: Windows application for audio steganography analysis.
+  description: A Windows application associated with hiding data in audio files and extracting embedded content
+    in supported formats.
+  resource_type: local_tool
+  disciplines:
+  - steganography
+  categories:
+  - steganography.audio_steganography
+  - steganography.data_extraction
+  tags: []
+  official_url: https://github.com/Jpinsoft/DeepSound
+  documentation_url: https://github.com/Jpinsoft/DeepSound
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Verify the authenticity and current availability of distribution packages before installation.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - DeepSound
+    supported_platforms:
+    - windows
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: sherlock
+  name: Sherlock
+  short_description: Search for usernames across social networks.
+  description: A command-line OSINT tool that checks whether a username appears on a collection of social-networking
+    sites.
+  resource_type: local_tool
+  disciplines:
+  - osint
+  categories:
+  - osint.username_identity
+  - osint.social_media_intelligence
+  tags: []
+  official_url: https://github.com/sherlock-project/sherlock
+  documentation_url: https://github.com/sherlock-project/sherlock
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Results can be false positives or stale; use only for lawful public-source research.
+  difficulty: beginner
+  related_resources: []
+  local_tool:
+    executable_names:
+    - sherlock
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: maigret
+  name: Maigret
+  short_description: Username search and OSINT reporting tool.
+  description: A command-line tool that searches public websites for username matches and can generate reports.
+  resource_type: local_tool
+  disciplines:
+  - osint
+  categories:
+  - osint.username_identity
+  - osint.social_media_intelligence
+  tags: []
+  official_url: https://github.com/soxoj/maigret
+  documentation_url: https://github.com/soxoj/maigret
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Depends on the selected operation and tool version.
+  limitations:
+  - Results require manual verification; respect site terms and applicable privacy laws.
+  difficulty: intermediate
+  related_resources: []
+  local_tool:
+    executable_names:
+    - maigret
+    supported_platforms:
+    - windows
+    - linux
+    - macos
+    supported_environments:
+    - native
+    - virtual_environment
+    - wsl
+    - container
+    execution_type: cli
+    working_directory: user_selected
+    detection_methods:
+    - path
+    - standard_locations
+    - user_configured_paths
+    detection_paths: []
+    version_check: null
+    version_pattern: null
+    validation_check: null
+    installation_methods: []
+    installation_sources: []
+    dependencies: []
+    post_install_check: null
+    operations:
+    - id: help
+      name: Show help
+      description: Display the tool's built-in help or usage information where supported.
+      arguments: []
+      command:
+        executable: <detected_executable>
+        argv:
+        - <help-option-if-supported>
+      input_types: []
+      output_type: text
+      output_description: Help and usage text, if the executable supports this option.
+      risk_level: read
+      requires_confirmation: false
+      timeout: 10
+      supported_platforms:
+      - windows
+      - linux
+      - macos
+    supported_distributions: []
+    installation_instructions: Installation is manual. Consult the official project documentation for current platform-specific
+      instructions.
+
+- id: google-lens
+  name: Google Lens
+  short_description: Visual search and image matching service.
+  description: A visual search service that can identify objects, landmarks and visually similar images from submitted
+    images.
+  resource_type: web_resource
+  disciplines:
+  - osint
+  - geoint
+  categories:
+  - osint.image_reverse_search
+  - geoint.landmark_identification
+  - geoint.image_geolocation
+  tags: []
+  official_url: https://lens.google/
+  documentation_url: https://lens.google/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Image uploads are processed by a third-party service; review privacy terms before submission.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: tineye
+  name: TinEye
+  short_description: Reverse image search engine.
+  description: A reverse image search service for finding appearances and modified versions of an image across indexed
+    web content.
+  resource_type: web_resource
+  disciplines:
+  - osint
+  - geoint
+  categories:
+  - osint.image_reverse_search
+  - geoint.image_geolocation
+  tags: []
+  official_url: https://tineye.com/
+  documentation_url: https://tineye.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Coverage depends on the provider's image index; uploaded images are third-party data.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: emailrep
+  name: EmailRep
+  short_description: Email reputation and risk lookup service.
+  description: A service that provides reputation signals for email addresses through its web interface and documented
+    API where available.
+  resource_type: web_resource
+  disciplines:
+  - osint
+  categories:
+  - osint.email_intelligence
+  - osint.public_data_research
+  tags: []
+  official_url: https://emailrep.io/
+  documentation_url: https://emailrep.io/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Reputation signals are probabilistic and should not be treated as proof of identity or maliciousness.
+  difficulty: intermediate
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: wayback-machine
+  name: Internet Archive Wayback Machine
+  short_description: Historical snapshots of public websites.
+  description: A web archive for discovering and reviewing historical captures of publicly accessible websites.
+  resource_type: web_resource
+  disciplines:
+  - osint
+  - web
+  categories:
+  - osint.archive_historical_research
+  - osint.domain_website_intelligence
+  - web.reconnaissance
+  tags:
+  - general_utilities
+  official_url: https://web.archive.org/
+  documentation_url: https://web.archive.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: google-earth
+  name: Google Earth
+  short_description: Geospatial visualization and imagery platform.
+  description: A platform for exploring satellite imagery, terrain and geographic locations in three dimensions.
+  resource_type: web_resource
+  disciplines:
+  - geoint
+  categories:
+  - geoint.satellite_imagery
+  - geoint.map_analysis
+  - geoint.landmark_identification
+  - geoint.terrain_environment
+  tags: []
+  official_url: https://earth.google.com/
+  documentation_url: https://earth.google.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Imagery dates and resolution vary by location; verify licensing and usage terms.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: sentinel-hub
+  name: Sentinel Hub
+  short_description: Satellite imagery access and processing platform.
+  description: A platform for accessing and processing satellite imagery and geospatial data, subject to account
+    and service terms.
+  resource_type: web_resource
+  disciplines:
+  - geoint
+  categories:
+  - geoint.satellite_imagery
+  - geoint.temporal_geolocation
+  - geoint.terrain_environment
+  tags: []
+  official_url: https://www.sentinel-hub.com/
+  documentation_url: https://www.sentinel-hub.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Some features require an account or paid plan; quotas and access conditions can change.
+  difficulty: advanced
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: geoguessr
+  name: GeoGuessr
+  short_description: Geography and geolocation learning platform.
+  description: A browser-based geography game useful for practicing visual location recognition and environmental
+    clue analysis.
+  resource_type: web_resource
+  disciplines:
+  - geoint
+  categories:
+  - geoint.image_geolocation
+  - geoint.street_level_imagery
+  - geoint.landmark_identification
+  tags: []
+  official_url: https://www.geoguessr.com/
+  documentation_url: https://www.geoguessr.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability and game modes may require registration or a subscription.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: openstreetmap
+  name: OpenStreetMap
+  short_description: Collaborative open geographic database and map.
+  description: An open geographic data project and map service useful for geographic context, map analysis and coordinate
+    research.
+  resource_type: web_resource
+  disciplines:
+  - geoint
+  - osint
+  categories:
+  - geoint.map_analysis
+  - geoint.coordinate_analysis
+  - geoint.infrastructure_geolocation
+  - osint.public_data_research
+  tags:
+  - data_conversion
+  official_url: https://www.openstreetmap.org/
+  documentation_url: https://www.openstreetmap.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: google-maps
+  name: Google Maps
+  short_description: Map and street-level imagery service.
+  description: A mapping service providing geographic search, routing and street-level imagery in supported areas.
+  resource_type: web_resource
+  disciplines:
+  - geoint
+  categories:
+  - geoint.map_analysis
+  - geoint.street_level_imagery
+  - geoint.landmark_identification
+  tags: []
+  official_url: https://maps.google.com/
+  documentation_url: https://maps.google.com/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Coverage, imagery dates and available features vary by region; review provider terms.
+  difficulty: beginner
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: owasp-cheat-sheet-series
+  name: OWASP Cheat Sheet Series
+  short_description: Security guidance and practical reference material.
+  description: A collection of concise security guidance documents covering web application and software security
+    topics.
+  resource_type: web_resource
+  disciplines:
+  - web
+  - pwn
+  - ai_security
+  categories:
+  - web.authentication
+  - web.session_management
+  - web.api_security
+  - ai_security.rag_security
+  tags: []
+  official_url: https://cheatsheetseries.owasp.org/
+  documentation_url: https://cheatsheetseries.owasp.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: intermediate
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+
+- id: mitre-atlas
+  name: MITRE ATLAS
+  short_description: Knowledge base of adversary tactics and techniques for AI systems.
+  description: A public knowledge base documenting tactics, techniques and case studies relevant to attacks against
+    AI-enabled systems.
+  resource_type: web_resource
+  disciplines:
+  - ai_security
+  categories:
+  - ai_security.prompt_injection
+  - ai_security.data_model_poisoning
+  - ai_security.ai_agent_security
+  - ai_security.supply_chain
+  - ai_security.knowledge_base
+  tags: []
+  official_url: https://atlas.mitre.org/
+  documentation_url: https://atlas.mitre.org/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: advanced
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+    publication:
+      material_type: documentation
+      author: MITRE
+      publisher: MITRE
+      published_at: null
+      updated_at: null
+      language: en
+      related_attacks: []
+
+- id: owasp-llm-top-10
+  name: OWASP Top 10 for LLM Applications
+  short_description: Reference project for major LLM application security risks.
+  description: A community-maintained reference describing common security risks in applications built with large
+    language models.
+  resource_type: web_resource
+  disciplines:
+  - ai_security
+  categories:
+  - ai_security.prompt_injection
+  - ai_security.sensitive_data_disclosure
+  - ai_security.rag_security
+  - ai_security.tool_calling_abuse
+  - ai_security.knowledge_base
+  tags: []
+  official_url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+  documentation_url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: intermediate
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+    publication:
+      material_type: documentation
+      author: OWASP
+      publisher: OWASP
+      published_at: null
+      updated_at: null
+      language: en
+      related_attacks: []
+
+- id: nist-adversarial-ml
+  name: NIST Adversarial Machine Learning
+  short_description: Research and guidance on adversarial machine learning.
+  description: NIST resources and publications concerning adversarial machine learning, robustness and AI security
+    measurement.
+  resource_type: web_resource
+  disciplines:
+  - ai_security
+  categories:
+  - ai_security.adversarial_ml
+  - ai_security.data_model_poisoning
+  - ai_security.knowledge_base
+  tags: []
+  official_url: https://www.nist.gov/artificial-intelligence
+  documentation_url: https://www.nist.gov/artificial-intelligence
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: advanced
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+    publication:
+      material_type: research_paper
+      author: NIST
+      publisher: National Institute of Standards and Technology
+      published_at: null
+      updated_at: null
+      language: en
+      related_attacks: []
+
+- id: microsoft-ai-red-team
+  name: Microsoft AI Red Team
+  short_description: Guidance and research from Microsoft's AI red team.
+  description: Public material describing AI red teaming practices, threat modeling and security testing for AI
+    systems.
+  resource_type: web_resource
+  disciplines:
+  - ai_security
+  categories:
+  - ai_security.jailbreak
+  - ai_security.prompt_injection
+  - ai_security.ai_agent_security
+  - ai_security.knowledge_base
+  tags: []
+  official_url: https://www.microsoft.com/en-us/security/blog/
+  documentation_url: https://www.microsoft.com/en-us/security/blog/
+  curation_status: candidate
+  use_cases: []
+  input_types: []
+  output_description: Results and supported workflows are determined by the service.
+  limitations:
+  - Availability, features, pricing and terms may change; verify before relying on the service.
+  difficulty: advanced
+  related_resources: []
+  web_resource:
+    access:
+      pricing_model: unknown
+      registration_required: false
+      subscription_required: false
+      api_key_required: false
+      access_restrictions: []
+      terms_url: null
+    usage:
+      usage_instructions: Open the official service and follow its current documentation and interface.
+      usage_notes: Do not submit confidential challenge data or personal information unless the service's privacy
+        and retention terms have been reviewed.
+      rate_limits:
+        requests_per_minute: null
+        requests_per_hour: null
+        requests_per_day: null
+        concurrent_requests: null
+        notes: Not established; check the provider's current terms.
+    availability:
+      check_enabled: false
+      method: GET
+      timeout_seconds: 10
+      follow_redirects: false
+      max_redirects: 0
+      expected_status_codes: []
+    privacy:
+      accepts_user_data: unknown
+      data_types: []
+      third_party_processing: unknown
+      data_retention: unknown
+      privacy_policy_url: null
+      notes: Review the provider's current privacy policy before uploading challenge artifacts.
+    publication:
+      material_type: technical_article
+      author: Microsoft
+      publisher: Microsoft
+      published_at: null
+      updated_at: null
+      language: en
+      related_attacks: []
+
+- id: stegoforge
+  name: StegoForge
+  short_description: Multi-format steganography, steganalysis and digital forensics toolkit.
+  description: >
+    A command-line steganography and digital forensics toolkit for embedding,
+    extracting and detecting hidden data across images, audio, video, documents,
+    executable files and network traces. Provides multiple embedding methods,
+    11 detection engines, a dedicated CTF analysis mode, capacity estimation,
+    file comparison and an optional local web interface. Supports structured
+    JSON output for integration with other tools.
+  resource_type: local_tool
+
+  disciplines:
+    - steganography
+    - forensics
+
+  categories:
+    - steganography.image_steganography
+    - steganography.audio_steganography
+    - steganography.video_steganography
+    - steganography.text_steganography
+    - steganography.file_metadata_hiding
+    - steganography.lsb_analysis
+    - steganography.detection
+    - steganography.data_extraction
+    - forensics.file_analysis
+    - forensics.metadata_analysis
+    - forensics.network_forensics
+
+  tags:
+    - payload_generation
+    - general_utilities
+
+  official_url: https://github.com/Nour833/StegoForge
+  documentation_url: https://github.com/Nour833/StegoForge
+
+  curation_status: candidate
+
+  use_cases:
+    - Analyze suspicious images, audio, video and document files in CTF challenges.
+    - Run multiple steganography detection methods against a suspicious carrier.
+    - Perform automated CTF-oriented analysis and obtain a ranked report.
+    - Attempt extraction of hidden payloads supported by the tool.
+    - Inspect carrier capacity and estimate the amount of data that can be embedded.
+    - Compare an original carrier with a modified file.
+    - Study and test different steganographic methods in a controlled environment.
+    - Process results through the command-line JSON output.
+
+  input_types:
+    - image
+    - audio
+    - video
+    - document
+    - executable
+    - network_capture
+
+  output_description: >
+    Detection reports, CTF analysis results, extracted payload files,
+    capacity information, file comparison results and JSON output.
+    Exact outputs depend on the selected command, carrier format and method.
+
+  limitations:
+    - Detection results are indicators, not proof. A clean or inconclusive result does not prove that a file contains no hidden data.
+    - Blind extraction cannot detect keyed StegoForge payloads without the required key.
+    - Detection coverage and extraction capabilities depend on the carrier format and embedding method.
+    - Lossy recompression may destroy embedded data.
+    - Some audio formats require FFmpeg.
+    - The bundled machine-learning detector uses a heuristic fallback and should be treated as a triage aid, not a definitive classifier.
+    - Some video outputs are large lossless H.264 files and may not be compatible with ordinary browser playback.
+    - Network-related operations may require elevated privileges and explicit authorization.
+    - The optional web interface should remain bound to loopback unless its authentication requirements have been configured.
+    - Python 3.11 or newer is recommended when analyzing untrusted image files.
+
+  difficulty: advanced
+
+  related_resources:
+    - steghide
+    - zsteg
+    - stegsolve
+    - pngcheck
+    - exiftool
+    - binwalk
+
+  local_tool:
+    executable_names:
+      - stegoforge
+
+    supported_platforms:
+      - windows
+      - linux
+      - macos
+
+    supported_environments:
+      - native
+      - virtual_environment
+      - wsl
+      - container
+
+    execution_type: cli
+    working_directory: user_selected
+
+    detection_methods:
+      - path
+      - standard_locations
+      - user_configured_paths
+
+    detection_paths: []
+
+    version_check: null
+    version_pattern: null
+    validation_check: null
+
+    installation_methods:
+      - pipx
+      - debian_package
+      - standalone_binary
+      - source
+      - docker
+
+    installation_sources:
+      - https://github.com/Nour833/StegoForge
+      - https://github.com/Nour833/StegoForge/releases
+
+    dependencies:
+      - Python 3.10 or newer when installed through Python package distribution.
+      - Python 3.11 or newer recommended for safer analysis of untrusted image files.
+      - FFmpeg optional for MP3, FLAC and OGG input support.
+      - Web interface dependencies are optional.
+
+    post_install_check: null
+
+    operations:
+      - id: ctf_analysis
+        name: CTF File Analysis
+        description: >
+          Run the dedicated CTF analysis workflow against a suspicious file.
+          The tool performs its available detection and extraction checks and
+          produces a ranked analysis report. The no-save option prevents
+          automatic saving of extracted results.
+        arguments:
+          - name: input_file
+            type: file
+            required: true
+            description: Path to the suspicious carrier file.
+        command:
+          executable: <detected_executable>
+          argv:
+            - ctf
+            - -f
+            - "{input_file}"
+            - --no-save
+            - --json
+        input_types:
+          - image
+          - audio
+          - video
+          - document
+          - executable
+          - network_capture
+        output_type: json
+        output_description: Ranked CTF analysis report and detector results.
+        risk_level: read
+        requires_confirmation: true
+        timeout: 180
+        supported_platforms:
+          - windows
+          - linux
+          - macos
+
+      - id: detect
+        name: Steganography Detection
+        description: >
+          Run all available detection engines against the supplied file.
+          Detection results must be treated as indicators and manually
+          interpreted rather than as proof that a file is clean.
+        arguments:
+          - name: input_file
+            type: file
+            required: true
+            description: Path to the file to analyze.
+        command:
+          executable: <detected_executable>
+          argv:
+            - detect
+            - -f
+            - "{input_file}"
+            - --all
+            - --no-save
+            - --json
+        input_types:
+          - image
+          - audio
+          - video
+          - document
+          - executable
+          - network_capture
+        output_type: json
+        output_description: Detector findings and analysis status.
+        risk_level: read
+        requires_confirmation: true
+        timeout: 120
+        supported_platforms:
+          - windows
+          - linux
+          - macos
+
+      - id: decode
+        name: Extract Hidden Payload
+        description: >
+          Attempt to extract a supported hidden payload from the supplied
+          carrier. The operation may create an output file in the selected
+          working directory. A passphrase may be required.
+        arguments:
+          - name: input_file
+            type: file
+            required: true
+            description: Path to the carrier file.
+        command:
+          executable: <detected_executable>
+          argv:
+            - decode
+            - -f
+            - "{input_file}"
+            - --json
+        input_types:
+          - image
+          - audio
+          - video
+          - document
+          - executable
+        output_type: json
+        output_description: Extraction status and information about the output payload.
+        risk_level: write
+        requires_confirmation: true
+        timeout: 120
+        supported_platforms:
+          - windows
+          - linux
+          - macos
+
+      - id: capacity
+        name: Carrier Capacity Analysis
+        description: >
+          Estimate how much data can be embedded in a carrier using
+          the methods supported for its format.
+        arguments:
+          - name: carrier_file
+            type: file
+            required: true
+            description: Path to the carrier file.
+        command:
+          executable: <detected_executable>
+          argv:
+            - capacity
+            - -c
+            - "{carrier_file}"
+            - --json
+        input_types:
+          - image
+          - audio
+          - video
+          - document
+        output_type: json
+        output_description: Capacity estimates and available embedding methods.
+        risk_level: read
+        requires_confirmation: false
+        timeout: 60
+        supported_platforms:
+          - windows
+          - linux
+          - macos
+
+      - id: doctor
+        name: Installation Diagnostics
+        description: >
+          Check the local StegoForge installation and report available
+          capabilities and optional dependencies. This operation does not
+          access the network.
+        arguments: []
+        command:
+          executable: <detected_executable>
+          argv:
+            - doctor
+            - --json
+        input_types: []
+        output_type: json
+        output_description: Installation status, available features and dependency diagnostics.
+        risk_level: read
+        requires_confirmation: false
+        timeout: 30
+        supported_platforms:
+          - windows
+          - linux
+          - macos
+
+    supported_distributions:
+      - Debian
+      - Ubuntu
+      - Kali Linux
+
+    installation_instructions: >
+      Installation is manual. The official project documents pipx installation
+      with "pipx install stegoforge", an optional web interface with
+      "pipx install 'stegoforge[web]'", Debian package installation,
+      standalone binaries, Docker and source installation. Consult the official
+      repository and Releases page for current packages and platform-specific
+      instructions. After installation, run "stegoforge doctor".

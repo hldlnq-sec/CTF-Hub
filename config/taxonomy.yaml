@@ -1,0 +1,522 @@
+# CTF Hub taxonomy registry
+# IDs are stable machine identifiers; names are display labels.
+
+schema_version: 1.0.0
+taxonomy_version: 1.0.0
+updated_at: '2026-12-25T00:00:00Z'
+
+#
+
+disciplines:
+
+- id: web
+  name: WEB
+  description: Web application security and exploitation.
+
+- id: pwn
+  name: PWN
+  description: Binary exploitation and low-level security.
+
+- id: reverse
+  name: REVERSE
+  description: Reverse engineering and binary analysis.
+
+- id: crypto
+  name: CRYPTO
+  description: Cryptography, cryptanalysis and encoding.
+
+- id: forensics
+  name: FORENSICS
+  description: Digital forensics and investigation.
+
+- id: osint
+  name: OSINT
+  description: Open-source intelligence and public-data research.
+
+- id: geoint
+  name: GEOINT
+  description: Geospatial intelligence and image geolocation.
+
+- id: steganography
+  name: STEGANOGRAPHY
+  description: Steganography and hidden-data analysis.
+
+- id: ai_security
+  name: AI SECURITY
+  description: Security testing of AI systems, models and agents.
+
+#
+
+categories:
+
+- id: web.reconnaissance
+  discipline_id: web
+  name: Web Reconnaissance
+  description: Discovery and analysis of web application assets and attack surface.
+
+- id: web.content_discovery
+  discipline_id: web
+  name: Content Discovery
+  description: Discovery of hidden files, directories, endpoints and application content.
+
+- id: web.authentication
+  discipline_id: web
+  name: Authentication
+  description: Analysis and testing of authentication mechanisms.
+
+- id: web.session_management
+  discipline_id: web
+  name: Session Management
+  description: Analysis of session handling, cookies and session-related weaknesses.
+
+- id: web.injection
+  discipline_id: web
+  name: Injection
+  description: Testing injection vulnerabilities in web applications and APIs.
+
+- id: web.xss_client_side
+  discipline_id: web
+  name: XSS & Client-Side
+  description: Cross-site scripting and client-side application vulnerabilities.
+
+- id: web.file_upload
+  discipline_id: web
+  name: File Upload
+  description: Testing file upload functionality and associated security controls.
+
+- id: web.server_side_vulnerabilities
+  discipline_id: web
+  name: Server-Side Vulnerabilities
+  description: Analysis of server-side application vulnerabilities.
+
+- id: web.api_security
+  discipline_id: web
+  name: API Security
+  description: Security testing of web APIs, endpoints and API authorization.
+
+- id: web.logic_access_control
+  discipline_id: web
+  name: Web Logic & Access Control
+  description: Business logic flaws, authorization and access-control weaknesses.
+
+- id: pwn.binary_analysis
+  discipline_id: pwn
+  name: Binary Analysis
+  description: Inspection of executable formats, symbols and binary properties.
+
+- id: pwn.stack_buffer_overflow
+  discipline_id: pwn
+  name: Stack Buffer Overflow
+  description: Analysis and exploitation of stack-based memory corruption.
+
+- id: pwn.heap_exploitation
+  discipline_id: pwn
+  name: Heap Exploitation
+  description: Analysis of heap allocators and heap memory corruption.
+
+- id: pwn.format_string
+  discipline_id: pwn
+  name: Format String
+  description: Analysis of format-string vulnerabilities and their impact.
+
+- id: pwn.rop_code_reuse
+  discipline_id: pwn
+  name: ROP & Code Reuse
+  description: Return-oriented programming and code-reuse techniques.
+
+- id: pwn.shellcode
+  discipline_id: pwn
+  name: Shellcode
+  description: Study and development of compact machine-code payloads in authorized labs.
+
+- id: pwn.memory_corruption
+  discipline_id: pwn
+  name: Memory Corruption
+  description: Analysis of memory-safety vulnerabilities and corruption primitives.
+
+- id: pwn.mitigations_bypass
+  discipline_id: pwn
+  name: Mitigations Bypass
+  description: Study of binary security mitigations and their limitations.
+
+- id: pwn.sandbox_jail_escape
+  discipline_id: pwn
+  name: Sandbox & Jail Escape
+  description: Analysis of isolation boundaries in controlled challenge environments.
+
+- id: reverse.static_analysis
+  discipline_id: reverse
+  name: Static Analysis
+  description: Inspection of binaries and code without executing the target.
+
+- id: reverse.dynamic_analysis
+  discipline_id: reverse
+  name: Dynamic Analysis
+  description: Observation of program behavior during execution.
+
+- id: reverse.disassembly_decompilation
+  discipline_id: reverse
+  name: Disassembly & Decompilation
+  description: Translation of machine code into assembly or higher-level representations.
+
+- id: reverse.debugging
+  discipline_id: reverse
+  name: Debugging
+  description: Interactive inspection of program state and execution.
+
+- id: reverse.code_obfuscation
+  discipline_id: reverse
+  name: Code Obfuscation
+  description: Analysis of obfuscated code and transformations intended to hinder inspection.
+
+- id: reverse.malware_analysis
+  discipline_id: reverse
+  name: Malware & Suspicious Code Analysis
+  description: Controlled analysis of suspicious binaries and code.
+
+- id: reverse.mobile_reverse
+  discipline_id: reverse
+  name: Mobile Reverse Engineering
+  description: Analysis of mobile application packages and runtime behavior.
+
+- id: reverse.firmware_embedded
+  discipline_id: reverse
+  name: Firmware & Embedded
+  description: Inspection of firmware images and embedded software.
+
+- id: reverse.binary_patching
+  discipline_id: reverse
+  name: Binary Patching
+  description: Controlled modification of executable code and binary data.
+
+- id: crypto.classical_ciphers
+  discipline_id: crypto
+  name: Classical Ciphers
+  description: Analysis and solving of historical substitution and transposition ciphers.
+
+- id: crypto.encoding_representation
+  discipline_id: crypto
+  name: Encoding & Representation
+  description: Identification and conversion of common data encodings and representations.
+
+- id: crypto.xor_bitwise
+  discipline_id: crypto
+  name: XOR & Bitwise Operations
+  description: Analysis of XOR operations, bitwise transformations and related constructions.
+
+- id: crypto.rsa_cryptanalysis
+  discipline_id: crypto
+  name: RSA Cryptanalysis
+  description: Analysis of RSA parameters, implementations and challenge weaknesses.
+
+- id: crypto.elliptic_curve
+  discipline_id: crypto
+  name: Elliptic Curve Cryptography
+  description: Analysis of elliptic-curve cryptographic systems and parameters.
+
+- id: crypto.hash_functions
+  discipline_id: crypto
+  name: Hash Functions
+  description: Analysis and use of cryptographic hash functions.
+
+- id: crypto.password_hashing
+  discipline_id: crypto
+  name: Password Hashing
+  description: Identification and authorized auditing of password-hash formats.
+
+- id: crypto.randomness_prng
+  discipline_id: crypto
+  name: Randomness & PRNG
+  description: Analysis of random number generation and pseudorandom generators.
+
+- id: crypto.implementation_flaws
+  discipline_id: crypto
+  name: Cryptographic Implementation Flaws
+  description: Analysis of incorrect cryptographic implementation and protocol use.
+
+- id: crypto.custom_cryptography
+  discipline_id: crypto
+  name: Custom Cryptography
+  description: Analysis of custom or non-standard cryptographic constructions.
+
+- id: forensics.file_analysis
+  discipline_id: forensics
+  name: File Analysis
+  description: Identification and examination of files and file formats.
+
+- id: forensics.disk_forensics
+  discipline_id: forensics
+  name: Disk Forensics
+  description: Examination of disk images, partitions and file systems.
+
+- id: forensics.memory_forensics
+  discipline_id: forensics
+  name: Memory Forensics
+  description: Analysis of volatile memory captures and memory artifacts.
+
+- id: forensics.network_forensics
+  discipline_id: forensics
+  name: Network Forensics
+  description: Examination of packet captures and network artifacts.
+
+- id: forensics.log_analysis
+  discipline_id: forensics
+  name: Log Analysis
+  description: Examination and correlation of system and application logs.
+
+- id: forensics.metadata_analysis
+  discipline_id: forensics
+  name: Metadata Analysis
+  description: Extraction and interpretation of file and document metadata.
+
+- id: forensics.deleted_data_recovery
+  discipline_id: forensics
+  name: Deleted Data Recovery
+  description: Recovery and examination of deleted or carved data.
+
+- id: forensics.document_forensics
+  discipline_id: forensics
+  name: Document Forensics
+  description: Examination of document structures, metadata and embedded content.
+
+- id: forensics.mobile_forensics
+  discipline_id: forensics
+  name: Mobile Forensics
+  description: Examination of mobile-device data and application artifacts.
+
+- id: forensics.timeline_analysis
+  discipline_id: forensics
+  name: Timeline Analysis
+  description: Construction and analysis of event timelines from forensic artifacts.
+
+- id: osint.username_identity
+  discipline_id: osint
+  name: Username & Identity Search
+  description: Research of publicly available username and identity references.
+
+- id: osint.person_research
+  discipline_id: osint
+  name: Person Research
+  description: Research of publicly available information within lawful and authorized contexts.
+
+- id: osint.email_intelligence
+  discipline_id: osint
+  name: Email Intelligence
+  description: Analysis of email-related public signals and domain configuration.
+
+- id: osint.domain_website_intelligence
+  discipline_id: osint
+  name: Domain & Website Intelligence
+  description: Research of public domain, website and registration information.
+
+- id: osint.dns_infrastructure
+  discipline_id: osint
+  name: DNS & Infrastructure Intelligence
+  description: Research of DNS records and publicly observable infrastructure.
+
+- id: osint.social_media_intelligence
+  discipline_id: osint
+  name: Social Media Intelligence
+  description: Research of public social-media content and profiles.
+
+- id: osint.image_reverse_search
+  discipline_id: osint
+  name: Image & Reverse Image Search
+  description: Discovery of visually similar or matching images across public sources.
+
+- id: osint.archive_historical_research
+  discipline_id: osint
+  name: Archive & Historical Research
+  description: Research using web archives and historical public records.
+
+- id: osint.public_data_research
+  discipline_id: osint
+  name: Public Data Research
+  description: Research and correlation of legally accessible public datasets.
+
+- id: geoint.image_geolocation
+  discipline_id: geoint
+  name: Image Geolocation
+  description: Geolocation of images using visible environmental clues and metadata.
+
+- id: geoint.satellite_imagery
+  discipline_id: geoint
+  name: Satellite Imagery
+  description: Analysis of satellite and aerial imagery.
+
+- id: geoint.map_analysis
+  discipline_id: geoint
+  name: Map Analysis
+  description: Interpretation of maps, map layers and geographic context.
+
+- id: geoint.street_level_imagery
+  discipline_id: geoint
+  name: Street-Level Imagery
+  description: Analysis of street-level photographs and panoramas.
+
+- id: geoint.landmark_identification
+  discipline_id: geoint
+  name: Landmark Identification
+  description: Identification of landmarks and distinctive geographic features.
+
+- id: geoint.coordinate_analysis
+  discipline_id: geoint
+  name: Coordinate Analysis
+  description: Interpretation, conversion and validation of geographic coordinates.
+
+- id: geoint.temporal_geolocation
+  discipline_id: geoint
+  name: Temporal Geolocation
+  description: Use of time-dependent environmental clues for geolocation.
+
+- id: geoint.terrain_environment
+  discipline_id: geoint
+  name: Terrain & Environment Analysis
+  description: Analysis of terrain, vegetation, weather and environmental context.
+
+- id: geoint.infrastructure_geolocation
+  discipline_id: geoint
+  name: Infrastructure Geolocation
+  description: Geolocation using roads, railways, utilities and built infrastructure.
+
+- id: steganography.image_steganography
+  discipline_id: steganography
+  name: Image Steganography
+  description: Analysis of hidden data embedded in image files.
+
+- id: steganography.audio_steganography
+  discipline_id: steganography
+  name: Audio Steganography
+  description: Analysis of hidden data embedded in audio signals and files.
+
+- id: steganography.video_steganography
+  discipline_id: steganography
+  name: Video Steganography
+  description: Analysis of hidden data embedded in video streams and containers.
+
+- id: steganography.text_steganography
+  discipline_id: steganography
+  name: Text Steganography
+  description: Analysis of hidden information encoded in text formatting or content.
+
+- id: steganography.file_metadata_hiding
+  discipline_id: steganography
+  name: File & Metadata Hiding
+  description: Analysis of concealed data in file structures and metadata.
+
+- id: steganography.lsb_analysis
+  discipline_id: steganography
+  name: LSB Analysis
+  description: Analysis of least-significant-bit encoding in digital media.
+
+- id: steganography.detection
+  discipline_id: steganography
+  name: Steganographic Detection
+  description: Detection and statistical examination of potential steganographic content.
+
+- id: steganography.data_extraction
+  discipline_id: steganography
+  name: Data Extraction
+  description: Extraction of hidden payloads from supported carriers.
+
+- id: ai_security.prompt_injection
+  discipline_id: ai_security
+  name: Prompt Injection
+  description: Analysis of instructions embedded in untrusted inputs that influence AI behavior.
+
+- id: ai_security.jailbreak
+  discipline_id: ai_security
+  name: Jailbreak Techniques
+  description: Evaluation of safeguards against policy-bypass attempts in controlled testing.
+
+- id: ai_security.system_prompt_extraction
+  discipline_id: ai_security
+  name: System Prompt Extraction
+  description: Assessment of unintended disclosure of hidden instructions.
+
+- id: ai_security.sensitive_data_disclosure
+  discipline_id: ai_security
+  name: Sensitive Data Disclosure
+  description: Testing for exposure of confidential or personal information by AI systems.
+
+- id: ai_security.rag_security
+  discipline_id: ai_security
+  name: RAG Security
+  description: Assessment of retrieval-augmented generation pipelines and their data boundaries.
+
+- id: ai_security.data_model_poisoning
+  discipline_id: ai_security
+  name: Data & Model Poisoning
+  description: Analysis of training, fine-tuning and retrieval data integrity risks.
+
+- id: ai_security.adversarial_ml
+  discipline_id: ai_security
+  name: Adversarial Machine Learning
+  description: Study of adversarial inputs and robustness weaknesses in machine-learning systems.
+
+- id: ai_security.model_extraction
+  discipline_id: ai_security
+  name: Model Extraction & Replication
+  description: Assessment of model-parameter or behavior extraction risks.
+
+- id: ai_security.ai_agent_security
+  discipline_id: ai_security
+  name: AI Agent Security
+  description: Security assessment of autonomous and semi-autonomous AI agents.
+
+- id: ai_security.tool_calling_abuse
+  discipline_id: ai_security
+  name: Tool & Function Calling Abuse
+  description: Testing of authorization and validation boundaries around tool invocation.
+
+- id: ai_security.multimodal_attacks
+  discipline_id: ai_security
+  name: Multimodal AI Attacks
+  description: Assessment of security risks involving image, audio, video and mixed inputs.
+
+- id: ai_security.supply_chain
+  discipline_id: ai_security
+  name: AI Supply Chain Security
+  description: Assessment of AI model, dataset, dependency and artifact supply chains.
+
+- id: ai_security.infrastructure_security
+  discipline_id: ai_security
+  name: AI Infrastructure Security
+  description: Assessment of infrastructure hosting AI models and services.
+
+- id: ai_security.output_manipulation
+  discipline_id: ai_security
+  name: AI Output Manipulation
+  description: Testing for unsafe or misleading manipulation of generated outputs.
+
+- id: ai_security.knowledge_base
+  discipline_id: ai_security
+  name: Knowledge Base
+  description: Research papers, technical articles, labs, guides and CTF write-ups about AI security.
+
+#
+
+tags:
+- id: encoding_decoding
+  name: Encoding & Decoding
+  description: Resources for encoding and decoding data.
+
+- id: file_identification
+  name: File Identification
+  description: File format and file type identification.
+
+- id: network_analysis
+  name: Network Analysis
+  description: General network traffic and protocol analysis.
+
+- id: data_conversion
+  name: Data Conversion
+  description: Conversion between data formats.
+
+- id: payload_generation
+  name: Payload Generation
+  description: Generation of test inputs and payload structures in authorized environments.
+
+- id: general_utilities
+  name: General Utilities
+  description: Cross-disciplinary utility resources.
